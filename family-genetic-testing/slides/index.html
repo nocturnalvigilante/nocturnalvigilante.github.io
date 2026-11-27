@@ -157,8 +157,8 @@ aside{display:none}
 <script>
 const s=[...document.querySelectorAll('section')],st=document.getElementById('stage'),nav=document.getElementById('nav');
 let i=0;function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
-function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,j)=>x.classList.toggle('on',j==i));nav.textContent=(i+1)+' / '+s.length+'  (←/→, N = notes)';location.hash=i+1}
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,j)=>x.classList.toggle('on',j==i));nav.textContent=(i+1)+' / '+s.length+'  (←/→, N = notes)'}
 addEventListener('resize',fit);addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);if(e.key=='n'||e.key=='N')alert(s[i].querySelector('aside')?.textContent||'No notes')});
 addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));
-fit();go((parseInt(location.hash.slice(1))||1)-1);
+fit();go(0);
 </script></body></html>
